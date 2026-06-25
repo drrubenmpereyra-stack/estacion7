@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Estación 7 | Clínica de la Convergencia</title>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <style>
+        body { background: #050508; color: #d4af37; font-family: sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .panel { border: 1px solid #d4af37; padding: 40px; width: 90%; max-width: 500px; background: #0d1117; border-radius: 10px; }
+        h3 { border-bottom: 1px solid #d4af37; padding-bottom: 10px; margin-top: 0; text-transform: uppercase; }
+        input, textarea { display: block; width: 100%; margin: 12px 0; padding: 12px; background: #000; border: 1px solid #d4af37; color: #d4af37; box-sizing: border-box; }
+        button { padding: 12px 20px; cursor: pointer; border: 1px solid #d4af37; background: transparent; color: #d4af37; margin: 5px 0; width: 100%; transition: 0.3s; }
+        button:hover { background: #d4af37; color: #000; }
+        .instruccion { font-size: 0.85em; margin-bottom: 20px; color: #aaa; }
+    </style>
+</head>
+<body>
+
+<div class="panel">
+    <h3>ESTACIÓN 7: DETECTIVES DE LA MENTE</h3>
+    <input type="text" id="nombre" placeholder="APELLIDO Nombre">
+    
+    <div class="instruccion">
+        <p>1. Ingrese su nombre.</p>
+        <p>2. Acceda al módulo para investigar el caso.</p>
+        <p>3. Regrese con el feedback y reporte de supervisor.</p>
+        <button onclick="window.open('https://drrubenmpereyra-stack.github.io/Detectives-de-la-mente/', '_blank')">IR A DETECTIVES DE LA MENTE</button>
+    </div>
+
+    <input type="text" id="caso" placeholder="Caso clínico seleccionado">
+    <textarea id="feedback" placeholder="Feedback del supervisor" rows="3"></textarea>
+    <textarea id="respuesta" placeholder="Respuesta a la pregunta del supervisor" rows="3"></textarea>
+
+    <button onclick="guardarDatos()">GUARDAR CERTIFICACIÓN</button>
+    <button onclick="window.location.href='https://drrubenmpereyra-stack.github.io/mapa-global-estaciones/'">CERRAR Y VOLVER AL MAPA</button>
+</div>
+
+<script>
+    const firebaseConfig = { apiKey: "AIzaSyD47_2UtWLFI_VRVvvXVAqn4zZzZ4d1ggo", projectId: "av-clinica-convergencia", authDomain: "av-clinica-convergencia.firebaseapp.com", databaseURL: "https://av-clinica-convergencia-default-rtdb.firebaseio.com", storageBucket: "av-clinica-convergencia.firebasestorage.app", messagingSenderId: "939404425675", appId: "1:939404425675:web:8cfae157099efabd741e4e" };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    async function guardarDatos() {
+        const datos = {
+            usuario: document.getElementById('nombre').value,
+            caso_seleccionado: document.getElementById('caso').value,
+            feedback_supervisor: document.getElementById('feedback').value,
+            respuesta_supervisor: document.getElementById('respuesta').value,
+            fecha: new Date().toISOString()
+        };
+
+        if(!datos.usuario) return alert("Por favor, ingrese su nombre.");
+
+        try {
+            await db.collection("progreso_estacion_7").add(datos);
+            alert("Certificación de la Estación 7 registrada correctamente.");
+        } catch (e) {
+            alert("Error al guardar: " + e.message);
+        }
+    }
+</script>
+</body>
+</html>
